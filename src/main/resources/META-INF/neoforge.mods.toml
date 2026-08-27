@@ -1,0 +1,43 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://example.com"
+
+[[mods]]
+modId = "emerald_backpack_wand_fix"
+version = "1.0.0"
+displayName = "Emerald Backpack Wand Fix"
+authors = "you"
+description = '''
+Registers the missing ItemHandler capability for the Emerald Backpack added
+by Sophisticated Emerald Upgrade, so external mods (Construction Wand KOTS,
+storage-scanning mods, etc.) can read its contents.
+'''
+
+[[dependencies.emerald_backpack_wand_fix]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.emerald_backpack_wand_fix]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.emerald_backpack_wand_fix]]
+modId = "sophisticatedbackpacks"
+type = "required"
+versionRange = "[3.23.3.1191,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.emerald_backpack_wand_fix]]
+modId = "sophisticated_emerald_upgrade"
+type = "required"
+versionRange = "[1.0.5,)"
+ordering = "AFTER"
+side = "BOTH"

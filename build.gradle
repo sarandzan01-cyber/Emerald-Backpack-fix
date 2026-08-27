@@ -1,0 +1,49 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '1.0.0'
+group = 'dev.wandfix.emeraldbackpackfix'
+
+base {
+    archivesName = 'emerald_backpack_wand_fix'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = "21.1.121" // match this to the NeoForge version you play on (1.21.1)
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        emerald_backpack_wand_fix {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    // Curse Maven mirror - lets Gradle resolve the two mods below without
+    // you needing to know their real maven coordinates.
+    maven { url = 'https://www.cursemaven.com' }
+}
+
+dependencies {
+    // These two are only needed at compile time (their classes are provided
+    // at runtime by the actual mod jars in the mods folder) - drop the two
+    // jar files you already have into ./libs/ and use the two lines below
+    // instead of cursemaven if you'd rather not depend on an external repo.
+    compileOnly files('libs/sophisticatedbackpacks-1_21_1-3_25_76_2067.jar')
+    compileOnly files('libs/sophisticated_emerald_upgrade-1_0_5.jar')
+}
